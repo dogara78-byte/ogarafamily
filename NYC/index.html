@@ -610,7 +610,7 @@ nav button[aria-current="page"]{color:var(--paper)}
    `fixed: true` means the time cannot move (flights, curtain, timed entry).
    --------------------------------------------------------------------------- */
 
-const TRIP_VERSION = 22;
+const TRIP_VERSION = 23;
 
 const DAYS = [
   { id:'fri', date:'2026-08-14', label:'Friday',   short:'Fri 14', line:'7', color:'#B933AD', fg:'light',
@@ -618,9 +618,9 @@ const DAYS = [
   { id:'sat', date:'2026-08-15', label:'Saturday', short:'Sat 15', line:'1', color:'#EE352E', fg:'light',
     caption:'Harbor and downtown all day, Broadway at seven' },
   { id:'sun', date:'2026-08-16', label:'Sunday',   short:'Sun 16', line:'6', color:'#00933C', fg:'light',
-    caption:'Bagels, Little Italy, Chinatown, SoHo, then Fifth Avenue' },
+    caption:'A slow start, Rockefeller, bagels, then all the way downtown' },
   { id:'mon', date:'2026-08-17', label:'Monday',   short:'Mon 17', line:'N', color:'#FCCC0A', fg:'dark',
-    caption:'Central Park, Rockefeller, the Garden, then home' }
+    caption:'Central Park, Fifth Avenue, then home' }
 ];
 
 const BASE_ITEMS = [
@@ -655,7 +655,7 @@ const BASE_ITEMS = [
     lat:40.7495, lng:-73.9711,
     note:'The single best exterior view of the Chrysler Building anywhere. Standing at its base on Lexington you cannot actually see the crown — from this overpass you look straight west down 42nd Street and the whole spire lines up over the traffic. Then walk down the stairs to Ralph Bunche Park at First Ave and the UN Secretariat with its row of member flags is directly across the street. Two walk-bys, one stop.' },
 
-  { id:'f8', day:'fri', start:'19:00', dur:60, cat:'food', inkind:true, cost:150,
+  { id:'f8', day:'fri', start:'19:00', dur:60, cat:'food',
     title:'Dinner — Black Tap Craft Burgers', place:'45 West 35th St — Herald Square',
     lat:40.7498, lng:-73.9866,
     note:'Griddled burgers and the CrazyShake milkshakes, five minutes from the Empire State entrance. On inKind, so pay through the app. Book ahead if you can; the Herald Square room fills up on a Friday.' },
@@ -701,10 +701,10 @@ const BASE_ITEMS = [
     lat:40.7594, lng:-73.9840,
     note:'Eighty minutes back at the hotel, enough for four people to shower, change out of eight hours of harbour and heat, and sit down for a bit before dinner.' },
 
-  { id:'s9', day:'sat', start:'17:30', dur:75, cat:'food', inkind:true, cost:180,
-    title:"Dinner — Tony's Di Napoli", place:'147 W 43rd St',
+  { id:'s9', day:'sat', start:'17:30', dur:75, cat:'food', optional:true,
+    title:"Tony's Di Napoli — skipped", place:'147 W 43rd St',
     lat:40.7565, lng:-73.9855,
-    note:'Family-style Southern Italian in enormous shared platters — order fewer dishes than feels right, the portions are for the table. Thirty years in the Theater District and built for a 7:00 curtain, so tell them you have one. Seven minutes from the Marquis, and on inKind.' },
+    note:'Not used — a late lunch at the Oculus carried the afternoon instead. The credits it would have absorbed are still on the card and now go to Bond 45.' },
 
   { id:'s10', day:'sat', start:'19:00', dur:170, cat:'show', fixed:true,
     title:'Stranger Things: The First Shadow', place:'Marquis Theatre, 210 W 46th St',
@@ -712,71 +712,71 @@ const BASE_ITEMS = [
     note:'Roughly 2h50 with intermission, so you are out around 9:50. Four Tony Awards for its stagecraft, and it is set in Hawkins, Indiana, which will land differently for your table than for most of the house. Joe\'s Pizza at 40th and Broadway is open late and five minutes away if anyone wants a slice on the walk back.' },
 
   /* ---------------------------- SUNDAY ---------------------------------- */
-  { id:'u1', day:'sun', start:'08:20', dur:40, cat:'bagel',
+  { id:'u1', day:'sun', start:'11:35', dur:45, cat:'bagel',
     title:'Best Bagel & Coffee', place:'225 W 35th St, between 7th and 8th',
     lat:40.7525, lng:-73.9910,
-    note:'Hand-rolled and baked on the premises, opens at 7, and it cooks meat — bacon, sausage, ham, Taylor ham, egg and cheese — alongside fifteen-odd cream cheeses and a serious lox bagel, so everyone at the table gets what they actually want. Sixteen minutes down from the hotel on foot, or one stop on the 1. Seating is scarce and the line looks alarming but moves fast, so plan on taking it with you. Herald Square station is right there for the ride downtown.' },
+    note:'Late breakfast, which is the right call today. One stop down the Seventh Ave line from Rockefeller. Hand-rolled and baked on the premises, and it cooks meat — bacon, sausage, ham, Taylor ham, egg and cheese — alongside fifteen-odd cream cheeses and a serious lox bagel, so everyone gets what they actually want. Seating is scarce and the line looks alarming but moves fast.' },
 
-  { id:'u2', day:'sun', start:'09:40', dur:25, cat:'sight',
+  { id:'u2', day:'sun', start:'13:05', dur:25, cat:'sight',
     title:'Elizabeth Street Garden & Nolita', place:'209 Elizabeth St',
     lat:40.7229, lng:-73.9944,
     note:'The N or R from Herald Square drops you at Prince St, about fifteen minutes, and you come up in a different city — a sculpture garden wedged into a Nolita block, then the boutique run on Mulberry and Elizabeth. Prince Street Pizza is on this corner if the whim strikes: 27 Prince St, and it is on inKind.' },
 
-  { id:'u3', day:'sun', start:'10:20', dur:45, cat:'sight',
+  { id:'u3', day:'sun', start:'13:45', dur:45, cat:'sight',
     title:'Little Italy — Mulberry Street', place:'Mulberry St between Broome and Canal',
     lat:40.7191, lng:-73.9973,
     note:'Five minutes downhill from the garden and the neighbourhood changes underfoot. Mulberry is the spine — Ferrara Bakery has been selling cannoli on it since 1892, and Di Palo\'s has been cutting cheese since 1925. This is also your pizza block if the whim strikes: Lombardi\'s at 32 Spring opened in 1905 and was the first pizzeria in America, and Rubirosa is on Mulberry itself.' },
 
-  { id:'u4', day:'sun', start:'11:20', dur:45, cat:'sight',
+  { id:'u4', day:'sun', start:'14:45', dur:40, cat:'sight',
     title:'Chinatown', place:'Mott St, Doyers St & Columbus Park',
     lat:40.7158, lng:-73.9970,
     note:'Cross Canal and it changes again — Little Italy is now about three blocks deep, and Chinatown surrounds it. Walk Mott south, then find Doyers Street: a one-block dogleg so sharp it was nicknamed the Bloody Angle during the tong wars. Columbus Park at the end is where the neighbourhood actually plays cards and practises tai chi. This is a working neighbourhood, not a set.' },
 
-  { id:'u5', day:'sun', start:'12:25', dur:85, cat:'shop',
+  { id:'u5', day:'sun', start:'15:45', dur:75, cat:'shop',
     title:'SoHo shopping', place:'Broadway & Prince St',
     lat:40.7246, lng:-73.9977,
     note:'Broadway is the chains. The good stuff is on the cobblestones — Mercer, Greene, Wooster. The open block after this is deliberate: you are standing in the best pizza square mile in the city. Prince Street is four minutes away and on inKind, Lombardi\'s and Rubirosa are closer still, and Ceres is a block past Prince on Mott.' },
 
-  { id:'u8', day:'sun', start:'14:10', dur:50, cat:'shop',
+  { id:'u8', day:'sun', start:'17:20', dur:45, cat:'shop',
     title:'Barnes & Noble — Union Square', place:'33 E 17th St',
     lat:40.7370, lng:-73.9906,
     note:'This is the one. Since the old Fifth Avenue flagship closed in 2014, Union Square has been the largest store in the chain.' },
 
-  { id:'u9', day:'sun', start:'15:10', dur:30, cat:'shop',
+  { id:'u9', day:'sun', start:'18:15', dur:25, cat:'shop',
     title:'The Strand', place:'828 Broadway',
     lat:40.7333, lng:-73.9909,
     note:'Two blocks south. Eighteen miles of books, and honestly the better bookstore of the two. Do both.' },
 
-  { id:'m5', day:'sun', start:'16:15', dur:90, cat:'shop',
+  { id:'m5', day:'mon', start:'11:45', dur:100, cat:'shop',
     title:'Fifth Avenue', place:"St. Patrick's to the Apple Cube",
     lat:40.7600, lng:-73.9750,
-    note:"Start at St. Patrick's and work north — Saks, Bergdorf, the glass Apple Cube at 59th, and the park right there at the top. Rockefeller Center is directly across Fifth from the cathedral, but leave it: that is Monday morning's job and FAO Schwarz is inside it." },
+    note:"Come out of the park at Grand Army Plaza and work south — the Apple Cube at 59th, Bergdorf, Saks, St. Patrick's. You did Rockefeller and FAO yesterday, so this is the shopping half only. A hundred minutes here also leaves room for that Resy lunch if you find one." },
 
-  { id:'u10', day:'sun', start:'18:15', dur:90, cat:'food', inkind:true, cost:190, offer:true,
+  { id:'u10', day:'sun', start:'19:30', dur:90, cat:'food', inkind:true, cost:190, offer:true,
     title:'Dinner — Bond 45', place:'221 W 46th St',
     lat:40.7592, lng:-73.9873,
-    note:'Housemade pasta, seafood and the veal chops, in the old Hotel Astor building right across from the Marquis you sat in last night. Sixteen minutes down from the top of Fifth Avenue and two blocks from your bed. This is where the $50-off-$150 offer should land — by Sunday your credits are spent down and this is the first bill you actually pay money on.' },
+    note:'Housemade pasta, seafood and the veal chops, in the old Hotel Astor building across from the Marquis. Two blocks from your bed at the end of a long day. Skipping Tony\'s last night left $200 of credits unspent, and the $50-off-$150 offer sits on top of that — so anything up to about $250 on this bill costs you nothing out of pocket. Order like you mean it.' },
 
   /* ---------------------------- MONDAY ---------------------------------- */
-  { id:'m2', day:'mon', start:'09:30', dur:70, cat:'park',
+  { id:'m2', day:'mon', start:'10:15', dur:75, cat:'park',
     title:'Central Park stroll', place:'The Pond & Gapstow Bridge',
     lat:40.7669, lng:-73.9740,
     note:'Twenty minutes up Sixth Avenue from the hotel. In at Grand Army Plaza, down to the Pond, over Gapstow Bridge with the skyline behind it, and with seventy-five minutes you can push north to Bethesda Terrace and the fountain rather than turning back at the Pond.' },
 
-  { id:'m3', day:'mon', start:'08:40', dur:25, cat:'hotel', fixed:true,
+  { id:'m3', day:'mon', start:'09:30', dur:25, cat:'hotel', fixed:true,
     title:'Check out, bags to the bell desk', place:'Hard Rock Hotel, 159 W 48th St',
     lat:40.7594, lng:-73.9840,
     note:'Settle the room, hand the luggage to the bell desk, and you never come back to this building until two o\'clock — no midday detour, no clock-watching. That is what gives the park and Rockefeller their room today. Grab breakfast on the walk up Sixth, or wait and eat properly at Rockefeller, where you have ninety minutes.' },
 
-  { id:'m4', day:'mon', start:'11:00', dur:90, cat:'sight',
+  { id:'m4', day:'sun', start:'10:00', dur:75, cat:'sight',
     title:'Rockefeller Plaza', place:'30 Rockefeller Plaza',
     lat:40.7587, lng:-73.9787,
-    note:'The sunken plaza, Prometheus, Atlas across the street, the Channel Gardens — and FAO Schwarz is inside 30 Rock, so the toy-store stop lives here rather than on Fifth Avenue yesterday. Ninety minutes covers the plaza, the toy store and lunch nearby, or the plaza and Top of the Rock if you want a second deck. Not all three.' },
+    note:'Nine minutes east from the front door — the gentlest possible start after two long days. The sunken plaza, Prometheus, Atlas across the street, the Channel Gardens, then FAO Schwarz inside 30 Rock. One thing so it does not catch you out: in August the rink is not ice. It comes out in October and the sunken plaza runs as an open-air bar and dining terrace all summer, so you are looking down at umbrellas rather than skaters. The space itself is the thing.' },
 
-  { id:'m9', day:'mon', start:'13:05', dur:20, cat:'sight',
+  { id:'m9', day:'sun', start:'12:30', dur:15, cat:'sight',
     title:'Madison Square Garden', place:'4 Pennsylvania Plaza, 7th Ave at 33rd',
     lat:40.7505, lng:-73.9934,
-    note:'From the outside the Garden is a concrete drum sitting on top of Penn Station, so the shot is from Chase Square off Seventh between 31st and 33rd, where the banners hang. Worth knowing: Moynihan Train Hall is one block west on Eighth, in the old Farley Post Office — a glass-vaulted skylit hall far better looking than anything else on this block. Three extra minutes if you want it.' },
+    note:'Six minutes on foot from the bagels, so it costs you nothing. From the outside the Garden is a concrete drum sitting on top of Penn Station — the shot is from Chase Square off Seventh between 31st and 33rd, where the banners hang. Moynihan Train Hall is one block further west on Eighth, in the old Farley Post Office: a glass-vaulted skylit hall far better looking than anything else here, three extra minutes. Then back to Herald Square for the N or R downtown.' },
 
   { id:'m6', day:'mon', start:'14:00', dur:30, cat:'hotel', fixed:true,
     title:'Collect bags, order the car', place:'Hard Rock Hotel, 159 W 48th St',
@@ -988,7 +988,7 @@ function initState(){
   DEFAULT_STATE = {
     version: TRIP_VERSION,
     items: JSON.parse(JSON.stringify(BASE_ITEMS)),
-    credits: 350,
+    credits: 200,
     offer: 50,
     offerMin: 150,
     raters: ['Dad','Mom','Son','Daughter'],
@@ -1805,5 +1805,7 @@ setInterval(renderPlatform, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPlatform(); });
 
 </script>
+
+</html>
 </body>
 </html>
